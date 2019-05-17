@@ -11,6 +11,8 @@ The implementation of the `StateDB` interface is very similar to the implementat
 * There is no need for preimages because we use an AVL+ tree.
 * There is no need for a storage trie. The `StateDB` implementation uses `KVStore` access-control keys to access both an IAVL account code store and an IAVL account storage store. The account storage store uses the account address as a prefix. This also means during commitment, we do not store or track the account storage root.
 
+Ethermint utilizes the standard SDK account module which is passed to the `StateDB` implementation. This means that account balances should be reflected in the evm module.
+
 ### Transactions
 
 Like any application built using the SDK, Ethermint currently first passes transactions through an ante-handler for signature verification and other light weight non-message dependent checks. The SDK defines a `Tx` interface that all transactions must implement where within this `Tx`, an implementation contains messages that must implement the `Msg` interface. A transaction can have one or more messages.
@@ -25,3 +27,5 @@ The current implementation of Ethermint's ante-handler processes transactions in
 * Reviewing the `StateDB` implementation and making sure it's in line with the latest version of geth. Essentially, completing any remaining work needed in the `x/evm` module.
   * One thing to keep in mind here is the role of receipts and logs as these concepts have yet to be ironed out.
 * Full web3 JSON-RPC compatibility. Currently stubs exist in `server/rpc`, but further implementation details will need to be fleshed out with regards to Tendermint (eg. getting certain objects by hash or querying for logs, bloom filters, etc).
+* Determine fee mechanisms
+* Determine distribution mechanisms
