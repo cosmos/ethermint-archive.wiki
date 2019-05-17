@@ -19,5 +19,9 @@ Ethermint represents an Ethereum transaction as both a `Tx` and a `Msg` where a 
 
 The current implementation of Ethermint's ante-handler processes transactions in one of two ways. If the transaction is a non-ethereum based tx (ie. an `auth.StdTx`), then the traditional SDK ante-handler is executed. Otherwise, it is routed through a specific `ethAnteHandler` ante-handler where the main difference is that `ethAnteHandler` verifies inartistic gas and performs signature verification slightly differently.
 
-
 ## Work to be Done
+
+* Upgrading to the latest version of the SDK and making any necessary adjustments (most likely ante-handler).
+* Reviewing the `StateDB` implementation and making sure it's in line with the latest version of geth. Essentially, completing any remaining work needed in the `x/evm` module.
+  * One thing to keep in mind here is the role of receipts and logs as these concepts have yet to be ironed out.
+* Full web3 JSON-RPC compatibility. Currently stubs exist in `server/rpc`, but further implementation details will need to be fleshed out with regards to Tendermint (eg. getting certain objects by hash or querying for logs, bloom filters, etc).
