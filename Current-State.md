@@ -19,7 +19,7 @@ Like any application built using the SDK, Ethermint currently first passes trans
 
 Ethermint represents an Ethereum transaction as both a `Tx` and a `Msg` where a transaction will only ever contain a single message -- an Ethereum transaction. The implementation is essentially complete and supports signing and signature recovery along with RLP serialization.
 
-The current implementation of Ethermint's ante-handler processes transactions in one of two ways. If the transaction is a non-ethereum based tx (ie. an `auth.StdTx`), then the traditional SDK ante-handler is executed. Otherwise, it is routed through a specific `ethAnteHandler` ante-handler where the main difference is that `ethAnteHandler` verifies inartistic gas and performs signature verification slightly differently.
+The current implementation of Ethermint's ante-handler processes transactions in one of two ways. If the transaction is a non-ethereum based tx (ie. an `auth.StdTx`), then the traditional SDK ante-handler is executed. Otherwise, it is routed through a specific `ethAnteHandler` ante-handler where the main difference is that `ethAnteHandler` verifies intrinsic gas and performs signature verification slightly differently.
 
 ## Work to be Done
 
