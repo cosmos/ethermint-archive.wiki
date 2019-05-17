@@ -17,7 +17,7 @@ Ethermint utilizes the standard SDK account module which is passed to the `State
 
 Like any application built using the SDK, Ethermint currently first passes transactions through an ante-handler for signature verification and other light weight non-message dependent checks. The SDK defines a `Tx` interface that all transactions must implement where within this `Tx`, an implementation contains messages that must implement the `Msg` interface. A transaction can have one or more messages.
 
-Ethermint represents an Ethereum transaction as both a `Tx` and a `Msg` where a transaction will only ever contain a single message -- an Ethereum transaction. The implementation is essentially complete and supports signature and signature recovery along with RLP serialization.
+Ethermint represents an Ethereum transaction as both a `Tx` and a `Msg` where a transaction will only ever contain a single message -- an Ethereum transaction. The implementation is essentially complete and supports signing and signature recovery along with RLP serialization.
 
 The current implementation of Ethermint's ante-handler processes transactions in one of two ways. If the transaction is a non-ethereum based tx (ie. an `auth.StdTx`), then the traditional SDK ante-handler is executed. Otherwise, it is routed through a specific `ethAnteHandler` ante-handler where the main difference is that `ethAnteHandler` verifies inartistic gas and performs signature verification slightly differently.
 
