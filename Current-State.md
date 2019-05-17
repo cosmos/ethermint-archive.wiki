@@ -23,7 +23,7 @@ The current implementation of Ethermint's ante-handler processes transactions in
 
 ## Work to be Done
 
-* Upgrading to the latest version of the SDK and making any necessary adjustments (most likely ante-handler).
+* Upgrading to the latest version of the SDK and making any necessary adjustments (most likely ante-handler and ethermint.go).
 * Reviewing the `StateDB` implementation and making sure it's in line with the latest version of geth. Essentially, completing any remaining work needed in the `x/evm` module.
   * One thing to keep in mind here is the role of receipts and logs as these concepts have yet to be ironed out.
 * Full web3 JSON-RPC compatibility. Currently stubs exist in `server/rpc`, but further implementation details will need to be fleshed out with regards to Tendermint (eg. getting certain objects by hash or querying for logs, bloom filters, etc).
