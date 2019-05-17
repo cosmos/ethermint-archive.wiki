@@ -30,3 +30,4 @@ The current implementation of Ethermint's ante-handler processes transactions in
 * Reviewing `ethermint.go` and making sure everything is wired together correctly and the correct calls are made in each respective ABCI method.
 * Determine fee mechanisms
 * Determine distribution mechanisms
+* A full standalone binary can be built and executed which runs Tendermint in process and can process transactions.
